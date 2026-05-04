@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Quiz App</title>
+    <style>
+        body {
+            font-family: Arial;
+            background-color: #f2f2f2;
+            text-align: center;
+        }
+        .quiz-box {
+            background: white;
+            width: 400px;
+            margin: 100px auto;
+            padding: 20px;
+            border-radius: 10px;
+            box-shadow: 0 0 10px gray;
+        }
+        button {
+            display: block;
+            width: 100%;
+            margin: 10px 0;
+            padding: 10px;
+            cursor: pointer;
+        }
+        #nextBtn {
+            background-color: green;
+            color: white;
+        }
+    </style>
+</head>
+<body>
+
+<div class="quiz-box">
+    <h2 id="question">Question here</h2>
+    <div id="options"></div>
+    <button id="nextBtn">Next</button>
+</div>
+
+<script>
+    const quiz = [
+        {
+            question: "What is the capital of India?",
+            options: ["Mumbai", "Delhi", "Chennai", "Kolkata"],
+            answer: "Delhi"
+        },
+        {
+            question: "2 + 2 = ?",
+            options: ["3", "4", "5", "6"],
+            answer: "4"
+        }
+    ];
+
+    let index = 0;
+    let score = 0;
+
+    function loadQuestion() {
+        let q = quiz[index];
+        document.getElementById("question").innerText = q.question;
+
+        let optionsHTML = "";
+        q.options.forEach(option => {
+            optionsHTML += `<button onclick="checkAnswer('${option}')">${option}</button>`;
+        });
+
+        document.getElementById("options").innerHTML = optionsHTML;
+    }
+
+    function checkAnswer(selected) {
+        if (selected === quiz[index].answer) {
+            score++;
+            alert("Correct!");
+        } else {
+            alert("Wrong!");
+        }
+    }
+
+    document.getElementById("nextBtn").onclick = function() {
+        index++;
+        if (index < quiz.length) {
+            loadQuestion();
+        } else {
+            document.querySelector(".quiz-box").innerHTML =
+                `<h2>Your Score: ${score}/${quiz.length}</h2>`;
+        }
+    };
+
+    loadQuestion();
+</script>
+
+</body>
+</html>
